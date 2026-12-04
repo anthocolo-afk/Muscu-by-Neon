@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0F19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Powerbuilding Full Body — Edition Néon</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            bgDeep: '#0B0F19',
+            cardDark: '#131A2A',
+            cardElevated: '#1A2438',
+            neonCyan: '#00F0FF',
+            neonPurple: '#A855F7',
+            neonGreen: '#10B981',
+            neonAmber: '#F59E0B',
+          },
+          boxShadow: {
+            'neon-cyan': '0 0 15px rgba(0, 240, 255, 0.25)',
+            'neon-purple': '0 0 15px rgba(168, 85, 247, 0.25)',
+            'neon-green': '0 0 15px rgba(16, 185, 129, 0.35)',
+            'neon-amber': '0 0 15px rgba(245, 158, 11, 0.3)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base mobile-first optimizations */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #0B0F19;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      overscroll-behavior-y: none;
+    }
+    /* Hide number input arrows for cleaner mobile UI */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #243049;
+      border-radius: 9999px;
+    }
+    /* Subtle glass effect */
+    .glass-bar {
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    /* Pulse animation for active timer */
+    @keyframes timerPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); }
+      50% { box-shadow: 0 0 16px 2px rgba(245, 158, 11, 0.25); }
+    }
+    .timer-active-glow {
+      animation: timerPulse 2s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-36 selection:bg-neonCyan/30 selection:text-white">
+
+  <!-- ==================== STICKY HEADER & TABS ==================== -->
+  <header class="sticky top-0 z-40 glass-bar border-b border-slate-800/80">
+    <div class="max-w-xl mx-auto px-3 pt-3 pb-2">
+      <!-- Top Row: Brand & Settings -->
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-neonCyan/20 to-neonPurple/20 border border-neonCyan/40 flex items-center justify-center shadow-neon-cyan">
+            <svg class="w-5 h-5 text-neonCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 6.5h11M6.5 17.5h11M4 10v4M20 10v4M7 5v14M17 5v14"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base font-extrabold tracking-tight leading-tight text-white">
+              POWERBUILDING <span class="text-neonCyan">NÉON</span>
+            </h1>
+            <p class="text-[11px] font-medium text-slate-400 leading-tight">Full Body • Mode Salle Hors-Ligne</p>
+          </div>
+        </div>
+
+        <button
+          id="openSettingsBtn"
+          type="button"
+          aria-label="Réglages et Sauvegarde"
+          class="min-w-[44px] min-h-[44px] rounded-xl bg-cardDark border border-slate-700/80 hover:border-neonCyan/60 active:scale-95 transition flex items-center justify-center text-slate-300 hover:text-neonCyan"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-cardDark border border-slate-800" aria-label="Navigation principale">
+        <button data-tab="A" class="tab-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95">Séance A</button>
+        <button data-tab="B" class="tab-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95">Séance B</button>
+        <button data-tab="C" class="tab-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95">Séance C</button>
+        <button data-tab="suivi" class="tab-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95">Suivi</button>
+      </nav>
+
+      <!-- Session Progress Bar (visible only on A, B, C) -->
+      <div id="sessionProgressWrap" class="mt-2.5 hidden">
+        <div class="flex items-center justify-between text-[11px] font-semibold mb-1">
+          <span id="sessionTitleMini" class="text-slate-300 truncate pr-2"></span>
+          <span id="sessionProgressText" class="text-neonGreen shrink-0">0 / 0 séries (0%)</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-800/90 overflow-hidden">
+          <div id="sessionProgressBar" class="h-full rounded-full bg-gradient-to-r from-neonCyan via-neonPurple to-neonGreen transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="appContent" class="max-w-xl mx-auto px-3 pt-4 space-y-4">
+    <!-- Dynamically rendered by JS -->
+  </main>
+
+  <!-- ==================== FLOATING REST TIMER BAR ==================== -->
+  <div id="timerBar" class="fixed bottom-0 left-0 right-0 z-40 glass-bar border-t border-slate-800/90 transition-all">
+    <!-- Visual countdown progress bar -->
+    <div class="w-full h-1 bg-slate-800 overflow-hidden">
+      <div id="timerProgressFill" class="h-full bg-neonAmber transition-all duration-300" style="width: 0%"></div>
+    </div>
+
+    <div class="max-w-xl mx-auto px-3 py-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Left: Time Display & Sound Toggle -->
+        <div class="flex items-center gap-2">
+          <button
+            id="timerSoundBtn"
+            type="button"
+            aria-label="Activer ou couper le son"
+            class="w-10 h-10 rounded-xl bg-cardDark border border-slate-700/80 flex items-center justify-center text-slate-300 active:scale-95 transition"
+          >
+            <!-- Icon injected by JS -->
+          </button>
+          <div>
+            <div id="timerDisplay" class="text-2xl font-black tracking-tight tabular-nums text-white leading-none">01:30</div>
+            <div id="timerStatusLabel" class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-0.5">Repos prêt</div>
+          </div>
+        </div>
+
+        <!-- Right: Main Controls -->
+        <div class="flex items-center gap-1.5">
+          <button id="timerMinus15" type="button" class="min-w-[44px] h-11 px-2 rounded-xl bg-cardDark border border-slate-700/80 text-xs font-bold text-slate-200 active:scale-95 transition">-15s</button>
+          <button id="timerToggleBtn" type="button" class="min-w-[52px] h-11 px-3 rounded-xl bg-neonAmber text-bgDeep font-extrabold text-xs shadow-neon-amber active:scale-95 transition flex items-center justify-center">
+            Play
+          </button>
+          <button id="timerPlus15" type="button" class="min-w-[44px] h-11 px-2 rounded-xl bg-cardDark border border-slate-700/80 text-xs font-bold text-slate-200 active:scale-95 transition">+15s</button>
+          <button id="timerResetBtn" type="button" aria-label="Réinitialiser le chrono" class="w-11 h-11 rounded-xl bg-cardDark border border-slate-700/80 text-slate-300 active:scale-95 transition flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Presets Row -->
+      <div class="grid grid-cols-3 gap-1.5 mt-2">
+        <button data-preset="60" class="timer-preset h-8 rounded-lg bg-slate-800/70 hover:bg-slate-800 border border-slate-700/60 text-[11px] font-bold text-slate-300 active:scale-95 transition">1:00 • Isol/Core</button>
+        <button data-preset="90" class="timer-preset h-8 rounded-lg bg-slate-800/70 hover:bg-slate-800 border border-slate-700/60 text-[11px] font-bold text-neonPurple active:scale-95 transition">1:30 • Volume</button>
+        <button data-preset="150" class="timer-preset h-8 rounded-lg bg-slate-800/70 hover:bg-slate-800 border border-slate-700/60 text-[11px] font-bold text-neonCyan active:scale-95 transition">2:30 • Force</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS & BACKUP MODAL ==================== -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-3">
+    <div class="w-full max-w-lg rounded-3xl bg-cardDark border border-slate-700/80 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+        <h2 class="text-base font-extrabold text-white">Réglages & Sauvegarde</h2>
+        <button id="closeSettingsBtn" type="button" class="w-10 h-10 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white flex items-center justify-center active:scale-95">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Sub-tabs -->
+      <div class="grid grid-cols-2 gap-2 p-3 border-b border-slate-800/80 bg-bgDeep/40">
+        <button id="modalTabBackup" class="min-h-[42px] rounded-xl text-xs font-bold transition">Sauvegarde / Restauration</button>
+        <button id="modalTabPwa" class="min-h-[42px] rounded-xl text-xs font-bold transition">Écran d'accueil (Mobile)</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-4">
+        <!-- Backup Panel -->
+        <div id="panelBackup" class="space-y-4">
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Tes données sont enregistrées automatiquement sur ton téléphone. Copie ce code pour les transférer ou créer une sauvegarde de sécurité.
+          </p>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-neonCyan mb-1.5">Code de sauvegarde (Base64)</label>
+            <textarea id="backupCodeArea" rows="4" class="w-full rounded-xl bg-bgDeep border border-slate-700 p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-neonCyan" placeholder="Clique sur Générer ou colle un code ici..."></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="generateBackupBtn" type="button" class="min-h-[46px] rounded-xl bg-neonCyan/15 border border-neonCyan/50 text-neonCyan text-xs font-bold active:scale-95 transition">
+              Copier ma sauvegarde
+            </button>
+            <button id="restoreBackupBtn" type="button" class="min-h-[46px] rounded-xl bg-neonPurple/15 border border-neonPurple/50 text-neonPurple text-xs font-bold active:scale-95 transition">
+              Restaurer ce code
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800">
+            <button id="resetAllDataBtn" type="button" class="w-full min-h-[44px] rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold active:scale-95 transition">
+              Réinitialiser toutes les données
+            </button>
+            <div id="resetConfirmBox" class="hidden mt-2 p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 space-y-2">
+              <p class="text-xs text-rose-200 font-medium">Confirmer la suppression définitive de l'historique et des charges ?</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="cancelResetBtn" type="button" class="min-h-[40px] rounded-lg bg-slate-800 text-xs font-bold text-slate-200">Annuler</button>
+                <button id="confirmResetBtn" type="button" class="min-h-[40px] rounded-lg bg-rose-600 text-xs font-bold text-white">Oui, tout effacer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add to Home Screen Panel -->
+        <div id="panelPwa" class="hidden space-y-4 text-xs text-slate-300 leading-relaxed">
+          <div class="p-3.5 rounded-2xl bg-bgDeep border border-slate-800 space-y-2">
+            <div class="flex items-center gap-2 text-neonCyan font-bold text-sm">
+              <span>iPhone (Safari)</span>
+            </div>
+            <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
+              <li>Ouvre cette page dans <strong>Safari</strong>.</li>
+              <li>Appuie sur le bouton <strong>Partager</strong> (carré avec une flèche vers le haut) en bas de l'écran.</li>
+              <li>Fais défiler et appuie sur <strong>« Sur l'écran d'accueil »</strong>.</li>
+              <li>Appuie sur <strong>Ajouter</strong> : l'application s'ouvrira en plein écran !</li>
+            </ol>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-bgDeep border border-slate-800 space-y-2">
+            <div class="flex items-center gap-2 text-neonPurple font-bold text-sm">
+              <span>Android (Chrome)</span>
+            </div>
+            <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
+              <li>Ouvre cette page dans <strong>Google Chrome</strong>.</li>
+              <li>Appuie sur les <strong>3 points (⋮)</strong> en haut à droite.</li>
+              <li>Sélectionne <strong>« Ajouter à l'écran d'accueil »</strong> ou <strong>« Installer l'application »</strong>.</li>
+              <li>Valide : tu pourras lancer tes séances en 1 clic à la salle.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toastInner" class="px-4 py-2.5 rounded-2xl bg-cardElevated border border-neonCyan/50 shadow-neon-cyan text-xs font-bold text-white whitespace-nowrap">
+      Sauvegardé
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * POWERBUILDING FULL BODY — EDITION NÉON
+     * Complete offline-capable single-file mobile web app.
+     */
+
+    const STORAGE_KEY = 'powerbuilding_neon_v1';
+
+    // ==================== 1. PROGRAM DEFINITION ====================
+    const PROGRAM = {
+      A: {
+        id: 'A',
+        name: 'Séance A',
+        subtitle: 'Force Haut + Volume Bas & Bras',
+        accent: 'cyan',
+        exercises: [
+          {
+            id: 'a_bench',
+            name: 'Développé Couché (Barre)',
+            type: 'Force',
+            sets: 4,
+            targetReps: '5-6 reps',
+            defaultReps: 5,
+            defaultWeight: 60,
+            rest: 150,
+            isKeyPR: true,
+            svgType: 'bench',
+            cues: [
+              'Rétracte et abaisse les omoplates, pieds bien ancrés au sol.',
+              'Descends la barre de façon contrôlée au niveau du bas des pecs (coudes à ~45°).',
+              'Pousse explosif en gardant les fessiers collés au banc.'
+            ]
+          },
+          {
+            id: 'a_pushups',
+            name: 'Pompes (Finition Pecs)',
+            type: 'Volume',
+            sets: 3,
+            targetReps: 'Max reps',
+            defaultReps: 15,
+            defaultWeight: 0,
+            rest: 90,
+            svgType: 'pushup',
+            cues: [
+              'Corps parfaitement gainé de la tête aux talons, sans creuser le bas du dos.',
+              'Descends la poitrine proche du sol avec un contrôle complet.',
+              'Verrouille en haut en contractant volontairement les pectoraux.'
+            ]
+          },
+          {
+            id: 'a_row',
+            name: 'Rowing Barre',
+            type: 'Force',
+            sets: 4,
+            targetReps: '6-8 reps',
+            defaultReps: 8,
+            defaultWeight: 60,
+            rest: 150,
+            isKeyPR: true,
+            svgType: 'row',
+            cues: [
+              'Buste penché à ~45°, dos strictement plat et abdos engagés.',
+              'Tire la barre vers le bas du sternum / nombril en serrant les omoplates.',
+              'Contrôle la phase négative sans arrondir les lombaires.'
+            ]
+          },
+          {
+            id: 'a_legpress',
+            name: 'Presse à Cuisses 45°',
+            type: 'Volume',
+            sets: 4,
+            targetReps: '10-12 reps',
+            defaultReps: 12,
+            defaultWeight: 120,
+            rest: 90,
+            svgType: 'legpress',
+            cues: [
+              'Pieds largeur d\'épaules, bas du dos et fessiers plaqués au dossier.',
+              'Descends profondément sans décoller le bassin du siège.',
+              'Pousse à travers tout le pied sans verrouiller brutalement les genoux.'
+            ]
+          },
+          {
+            id: 'a_legcurl',
+            name: 'Leg Curl ou Fentes Marchées',
+            type: 'Volume',
+            sets: 3,
+            targetReps: '12 reps',
+            defaultReps: 12,
+            defaultWeight: 35,
+            rest: 90,
+            svgType: 'lunge',
+            cues: [
+              'Garde le bassin stable et contrôle chaque répétition sans élan.',
+              'Amplitude complète : étirement maîtrisé et contraction marquée.',
+              'Sur les fentes, garde le genou avant aligné dans l\'axe du pied.'
+            ]
+          },
+          {
+            id: 'a_arms',
+            name: 'Superset Bras (Curl Haltères + Extensions Triceps)',
+            type: 'Volume',
+            sets: 3,
+            targetReps: '12-15 reps',
+            defaultReps: 12,
+            defaultWeight: 12,
+            rest: 90,
+            svgType: 'arms',
+            cues: [
+              'Enchaîne le Curl Haltères puis les Extensions Triceps sans pause.',
+              'Garde les coudes fixes près du corps pour isoler biceps et triceps.',
+              'Contrôle la descente sur 2 secondes pour maximiser la congestion.'
+            ]
+          }
+        ]
+      },
+      B: {
+        id: 'B',
+        name: 'Séance B',
+        subtitle: 'Force Bas + Volume Haut',
+        accent: 'cyan',
+        exercises: [
+          {
+            id: 'b_squat',
+            name: 'Squat Barre',
+            type: 'Force',
+            sets: 4,
+            targetReps: '5-6 reps',
+            defaultReps: 5,
+            defaultWeight: 80,
+            rest: 150,
+            isKeyPR: true,
+            svgType: 'squat',
+            cues: [
+              'Prends une grande inspiration abdominale (bracing) avant de descendre.',
+              'Pousse les genoux vers l\'extérieur et descends sous la parallèle.',
+              'Remonte puissant en gardant le buste fier et le poids réparti sur tout le pied.'
+            ]
+          },
+          {
+            id: 'b_rdl',
+            name: 'Soulevé de Terre Jambes Tendues (RDL)',
+            type: 'Force',
+            sets: 4,
+            targetReps: '6-8 reps',
+            defaultReps: 8,
+            defaultWeight: 80,
+            rest: 150,
+            isKeyPR: true,
+            svgType: 'rdl',
+            cues: [
+              'Genoux légèrement déverrouillés, pousse les hanches loin vers l\'arrière.',
+              'Garde la barre collée aux cuisses/tibias avec le dos parfaitement droit.',
+              'Remonte en contractant fort les fessiers et les ischio-jambiers.'
+            ]
+          },
+          {
+            id: 'b_incline',
+            name: 'Développé Incliné Haltères',
+            type: 'Volume',
+            sets: 4,
+            targetReps: '10-12 reps',
+            defaultReps: 10,
+            defaultWeight: 22,
+            rest: 90,
+            svgType: 'incline',
+            cues: [
+              'Banc incliné à 30°, omoplates serrées et poitrine sortie.',
+              'Descends les haltères avec un bon étirement du haut des pectoraux.',
+              'Pousse vers le haut en rapprochant légèrement les haltères sans les cogner.'
+            ]
+          },
+          {
+            id: 'b_pulldown',
+            name: 'Tirage Vertical / Horizontal',
+            type: 'Volume',
+            sets: 4,
+            targetReps: '10-12 reps',
+            defaultReps: 12,
+            defaultWeight: 55,
+            rest: 90,
+            svgType: 'pull',
+            cues: [
+              'Initie le mouvement en abaissant les épaules loin des oreilles.',
+              'Tire avec les coudes plutôt qu\'avec les mains pour cibler le dos.',
+              'Marque une courte pause en contraction maximale avant de relâcher.'
+            ]
+          },
+          {
+            id: 'b_latraise',
+            name: 'Élévations Latérales Haltères',
+            type: 'Isolation',
+            sets: 4,
+            targetReps: '12-15 reps',
+            defaultReps: 15,
+            defaultWeight: 8,
+            rest: 60,
+            svgType: 'latraise',
+            cues: [
+              'Monte les bras sur les côtés jusqu\'à l\'horizontale, coudes légèrement fléchis.',
+              'Évite de balancer le buste : privilégie le contrôle à la charge.',
+              'Freine la descente pour garder une tension continue sur le deltoïde latéral.'
+            ]
+          },
+          {
+            id: 'b_facepull',
+            name: 'Face Pull / Arrière d\'épaule',
+            type: 'Isolation',
+            sets: 3,
+            targetReps: '15 reps',
+            defaultReps: 15,
+            defaultWeight: 20,
+            rest: 60,
+            svgType: 'facepull',
+            cues: [
+              'Tire la corde vers le front en écartant les mains en fin de mouvement.',
+              'Effectue une rotation externe des épaules (pouces vers l\'arrière).',
+              'Maintiens 1 seconde en contraction pour renforcer la posture.'
+            ]
+          }
+        ]
+      },
+      C: {
+        id: 'C',
+        name: 'Séance C',
+        subtitle: 'Callisthénie & Poids du Corps',
+        accent: 'purple',
+        exercises: [
+          {
+            id: 'c_pullups',
+            name: 'Tractions (Pronation / Lestées)',
+            type: 'Force',
+            sets: 4,
+            targetReps: '6-10 reps',
+            defaultReps: 8,
+            defaultWeight: 0,
+            rest: 150,
+            isKeyPR: true,
+            svgType: 'pullup',
+            cues: [
+              'Départ bras tendus, engage les omoplates vers le bas avant de tirer.',
+              'Amène le menton au-dessus de la barre en tirant les coudes vers les côtes.',
+              'Redescends lentement sans balancement des jambes.'
+            ]
+          },
+          {
+            id: 'c_dips',
+            name: 'Dips (Barres Parallèles)',
+            type: 'Force',
+            sets: 4,
+            targetReps: '8-12 reps',
+            defaultReps: 10,
+            defaultWeight: 0,
+            rest: 120,
+            isKeyPR: true,
+            svgType: 'dips',
+            cues: [
+              'Penche légèrement le buste en avant pour recruter pecs et triceps.',
+              'Descends jusqu\'à ce que les bras soient au moins parallèles au sol.',
+              'Pousse fort en gardant les épaules basses et stables.'
+            ]
+          },
+          {
+            id: 'c_bulgarian',
+            name: 'Squats Bulgares',
+            type: 'Volume',
+            sets: 3,
+            targetReps: '10-12 reps/jambe',
+            defaultReps: 10,
+            defaultWeight: 16,
+            rest: 90,
+            svgType: 'lunge',
+            cues: [
+              'Pied arrière posé sur un banc, buste légèrement penché vers l\'avant.',
+              'Descends le genou arrière vers le sol en gardant le poids sur la jambe avant.',
+              'Pousse dans le talon avant pour remonter de façon fluide.'
+            ]
+          },
+          {
+            id: 'c_pike',
+            name: 'Pompes Piquées (Pike Push-ups)',
+            type: 'Volume',
+            sets: 4,
+            targetReps: '8-12 reps',
+            defaultReps: 10,
+            defaultWeight: 0,
+            rest: 90,
+            svgType: 'pike',
+            cues: [
+              'Forme un V inversé avec le corps, hanches hautes et jambes tendues.',
+              'Descends le sommet du crâne en avant des mains (en triangle).',
+              'Repousse le sol en alignant les bras avec le buste en haut.'
+            ]
+          },
+          {
+            id: 'c_invrow',
+            name: 'Rowing Inversé (Barre basse / TRX)',
+            type: 'Volume',
+            sets: 3,
+            targetReps: '12-15 reps',
+            defaultReps: 12,
+            defaultWeight: 0,
+            rest: 90,
+            svgType: 'invrow',
+            cues: [
+              'Corps gainé en planche inversée, fessiers et abdos contractés.',
+              'Tire la poitrine jusqu\'à la barre en serrant fortement les omoplates.',
+              'Contrôle la descente jusqu\'à extension complète des bras.'
+            ]
+          },
+          {
+            id: 'c_plank',
+            name: 'Gainage Planche / Hollow Body',
+            type: 'Core',
+            sets: 4,
+            targetReps: '45-60s',
+            defaultReps: 60,
+            defaultWeight: 0,
+            rest: 60,
+            svgType: 'core',
+            cues: [
+              'Rétroversion du bassin : rentre le nombril et serre les fessiers.',
+              'Garde une respiration fluide et régulière pendant tout l\'effort.',
+              'En Hollow Body, plaque impérativement les lombaires au sol.'
+            ]
+          }
+        ]
+      }
+    };
+
+    // ==================== 2. MINIMALIST NEON SVG DIAGRAMS ====================
+    function getExerciseSvg(type, strokeColor) {
+      const c = strokeColor || '#00F0FF';
+      const common = `viewBox="0 0 160 90" class="w-full h-24 rounded-xl bg-bgDeep/90 border border-slate-800/80" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+      const svgs = {
+        bench: `<svg ${common}>
+          <line x1="20" y1="68" x2="140" y2="68" stroke="#334155" stroke-width="4"/>
+          <line x1="38" y1="68" x2="38" y2="82" stroke="#334155" stroke-width="3"/>
+          <line x1="122" y1="68" x2="122" y2="82" stroke="#334155" stroke-width="3"/>
+          <circle cx="48" cy="57" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M54 60 L98 60 L118 78" stroke="${c}" stroke-width="3"/>
+          <path d="M72 60 L72 28" stroke="${c}" stroke-width="2.5"/>
+          <line x1="48" y1="26" x2="96" y2="26" stroke="#F8FAFC" stroke-width="3"/>
+          <rect x="44" y="18" width="5" height="16" rx="2" fill="${c}"/>
+          <rect x="95" y="18" width="5" height="16" rx="2" fill="${c}"/>
+          <path d="M72 16 L72 8 M68 12 L72 8 L76 12" stroke="#10B981" stroke-width="2"/>
+        </svg>`,
+        pushup: `<svg ${common}>
+          <line x1="15" y1="76" x2="145" y2="76" stroke="#334155" stroke-width="2"/>
+          <circle cx="116" cy="40" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M35 72 L108 46" stroke="${c}" stroke-width="3"/>
+          <path d="M102 48 L102 74" stroke="${c}" stroke-width="2.5"/>
+          <path d="M75 34 L75 46 M71 42 L75 46 L79 42" stroke="#F59E0B" stroke-width="2"/>
+        </svg>`,
+        row: `<svg ${common}>
+          <line x1="20" y1="78" x2="140" y2="78" stroke="#334155" stroke-width="2"/>
+          <circle cx="105" cy="30" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M68 76 L72 52 L100 36" stroke="${c}" stroke-width="3"/>
+          <path d="M90 42 L88 64" stroke="${c}" stroke-width="2.5"/>
+          <circle cx="88" cy="68" r="7" stroke="#F8FAFC" stroke-width="2.5"/>
+          <path d="M112 64 L112 50 M108 54 L112 50 L116 54" stroke="#10B981" stroke-width="2"/>
+        </svg>`,
+        legpress: `<svg ${common}>
+          <path d="M35 74 L58 52 L92 66" stroke="#334155" stroke-width="4"/>
+          <line x1="90" y1="68" x2="128" y2="24" stroke="#334155" stroke-width="3"/>
+          <circle cx="52" cy="42" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M56 48 L74 64 L96 48 L114 34" stroke="${c}" stroke-width="3"/>
+          <line x1="110" y1="22" x2="122" y2="42" stroke="#F8FAFC" stroke-width="4"/>
+          <path d="M126 24 L134 16 M128 16 L134 16 L134 22" stroke="#10B981" stroke-width="2"/>
+        </svg>`,
+        lunge: `<svg ${common}>
+          <line x1="20" y1="78" x2="140" y2="78" stroke="#334155" stroke-width="2"/>
+          <circle cx="80" cy="22" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M80 28 L80 50" stroke="${c}" stroke-width="3"/>
+          <path d="M80 50 L102 52 L102 76" stroke="${c}" stroke-width="3"/>
+          <path d="M80 50 L62 68 L44 68" stroke="${c}" stroke-width="3"/>
+          <path d="M116 42 L116 58 M112 54 L116 58 L120 54" stroke="#F59E0B" stroke-width="2"/>
+        </svg>`,
+        arms: `<svg ${common}>
+          <circle cx="52" cy="24" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M52 30 L52 62" stroke="${c}" stroke-width="3"/>
+          <path d="M52 38 L52 54 L68 42" stroke="${c}" stroke-width="2.5"/>
+          <circle cx="71" cy="40" r="4" fill="#F8FAFC"/>
+          <circle cx="108" cy="24" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M108 30 L108 62" stroke="${c}" stroke-width="3"/>
+          <path d="M108 36 L108 16 L120 26" stroke="${c}" stroke-width="2.5"/>
+          <circle cx="122" cy="28" r="4" fill="#F8FAFC"/>
+        </svg>`,
+        squat: `<svg ${common}>
+          <line x1="20" y1="78" x2="140" y2="78" stroke="#334155" stroke-width="2"/>
+          <circle cx="82" cy="26" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M78 33 L68 54 L94 56 L90 76" stroke="${c}" stroke-width="3"/>
+          <circle cx="76" cy="34" r="6" stroke="#F8FAFC" stroke-width="2.5"/>
+          <path d="M112 36 L112 56 M108 52 L112 56 L116 52" stroke="#10B981" stroke-width="2"/>
+        </svg>`,
+        rdl: `<svg ${common}>
+          <line x1="20" y1="78" x2="140" y2="78" stroke="#334155" stroke-width="2"/>
+          <circle cx="108" cy="34" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M66 76 L72 46 L102 38" stroke="${c}" stroke-width="3"/>
+          <path d="M94 40 L90 66" stroke="${c}" stroke-width="2.5"/>
+          <circle cx="90" cy="68" r="6" stroke="#F8FAFC" stroke-width="2.5"/>
+          <path d="M54 46 L42 46 M46 42 L42 46 L46 50" stroke="#F59E0B" stroke-width="2"/>
+        </svg>`,
+        incline: `<svg ${common}>
+          <path d="M36 76 L76 48 L120 76" stroke="#334155" stroke-width="4"/>
+          <circle cx="66" cy="38" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M70 44 L94 64 L112 76" stroke="${c}" stroke-width="3"/>
+          <path d="M80 50 L80 22" stroke="${c}" stroke-width="2.5"/>
+          <rect x="72" y="18" width="16" height="5" rx="2" fill="#F8FAFC"/>
+        </svg>`,
+        pull: `<svg ${common}>
+          <line x1="40" y1="14" x2="120" y2="14" stroke="#334155" stroke-width="3"/>
+          <line x1="80" y1="14" x2="80" y2="32" stroke="#64748B" stroke-width="2" stroke-dasharray="3 3"/>
+          <line x1="60" y1="32" x2="100" y2="32" stroke="#F8FAFC" stroke-width="3"/>
+          <circle cx="80" cy="46" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M80 52 L80 76 M62 32 L70 54 M98 32 L90 54" stroke="${c}" stroke-width="2.5"/>
+        </svg>`,
+        latraise: `<svg ${common}>
+          <circle cx="80" cy="24" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M80 30 L80 74" stroke="${c}" stroke-width="3"/>
+          <path d="M80 38 L42 38 M80 38 L118 38" stroke="${c}" stroke-width="2.5"/>
+          <circle cx="38" cy="38" r="4" fill="#F8FAFC"/>
+          <circle cx="122" cy="38" r="4" fill="#F8FAFC"/>
+          <path d="M46 52 Q42 46 42 42" stroke="#F59E0B" stroke-width="2"/>
+          <path d="M114 52 Q118 46 118 42" stroke="#F59E0B" stroke-width="2"/>
+        </svg>`,
+        facepull: `<svg ${common}>
+          <line x1="28" y1="24" x2="28" y2="76" stroke="#334155" stroke-width="4"/>
+          <line x1="28" y1="34" x2="88" y2="34" stroke="#64748B" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="104" cy="32" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M104 38 L104 76 M104 42 L88 34" stroke="${c}" stroke-width="3"/>
+          <path d="M82 24 L94 24 M90 20 L94 24 L90 28" stroke="#10B981" stroke-width="2"/>
+        </svg>`,
+        pullup: `<svg ${common}>
+          <line x1="35" y1="16" x2="125" y2="16" stroke="#F8FAFC" stroke-width="4"/>
+          <circle cx="80" cy="32" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M80 38 L80 68 L74 82 M80 68 L86 82" stroke="${c}" stroke-width="3"/>
+          <path d="M62 16 L68 42 L80 42 L92 42 L98 16" stroke="${c}" stroke-width="2.5"/>
+          <path d="M114 48 L114 30 M110 34 L114 30 L118 34" stroke="#10B981" stroke-width="2"/>
+        </svg>`,
+        dips: `<svg ${common}>
+          <line x1="48" y1="44" x2="48" y2="80" stroke="#334155" stroke-width="3"/>
+          <line x1="112" y1="44" x2="112" y2="80" stroke="#334155" stroke-width="3"/>
+          <line x1="42" y1="44" x2="118" y2="44" stroke="#F8FAFC" stroke-width="3"/>
+          <circle cx="80" cy="24" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M80 30 L80 58 L74 72 M80 58 L86 72" stroke="${c}" stroke-width="3"/>
+          <path d="M62 44 L66 36 L94 36 L98 44" stroke="${c}" stroke-width="2.5"/>
+        </svg>`,
+        pike: `<svg ${common}>
+          <line x1="20" y1="76" x2="140" y2="76" stroke="#334155" stroke-width="2"/>
+          <path d="M44 74 L76 26 L108 58 L112 74" stroke="${c}" stroke-width="3"/>
+          <circle cx="102" cy="64" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M122 54 L122 68 M118 64 L122 68 L126 64" stroke="#F59E0B" stroke-width="2"/>
+        </svg>`,
+        invrow: `<svg ${common}>
+          <line x1="45" y1="30" x2="115" y2="30" stroke="#F8FAFC" stroke-width="4"/>
+          <line x1="20" y1="78" x2="140" y2="78" stroke="#334155" stroke-width="2"/>
+          <circle cx="52" cy="48" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M58 52 L116 74" stroke="${c}" stroke-width="3"/>
+          <path d="M68 56 L72 30" stroke="${c}" stroke-width="2.5"/>
+          <path d="M86 52 L86 38 M82 42 L86 38 L90 42" stroke="#10B981" stroke-width="2"/>
+        </svg>`,
+        core: `<svg ${common}>
+          <line x1="15" y1="72" x2="145" y2="72" stroke="#334155" stroke-width="2"/>
+          <circle cx="116" cy="52" r="6" stroke="${c}" stroke-width="2.5"/>
+          <path d="M36 68 L108 56" stroke="${c}" stroke-width="3.5"/>
+          <path d="M104 58 L104 70 L114 70" stroke="${c}" stroke-width="2.5"/>
+          <line x1="55" y1="46" x2="95" y2="46" stroke="#10B981" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>`
+      };
+      return svgs[type] || svgs.bench;
+    }
+
+    // ==================== 3. STATE MANAGEMENT ====================
+    function createDefaultState() {
+      const currentSets = {};
+      const notes = {};
+      ['A', 'B', 'C'].forEach(sessionId => {
+        PROGRAM[sessionId].exercises.forEach(ex => {
+          currentSets[ex.id] = Array.from({ length: ex.sets }, () => ({
+            weight: ex.defaultWeight,
+            reps: ex.defaultReps,
+            done: false
+          }));
+          notes[ex.id] = '';
+        });
+      });
+
+      return {
+        activeTab: 'A',
+        soundEnabled: true,
+        currentSets,
+        notes,
+        lastPerf: {}, // { exId: { weight, reps, date } }
+        history: []   // [{ id, sessionId, sessionName, date, tonnage, completedSets, totalSets, details: [...] }]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        // Merge safely to ensure new exercises or keys never crash
+        const merged = {
+          ...def,
+          ...parsed,
+          currentSets: { ...def.currentSets, ...(parsed.currentSets || {}) },
+          notes: { ...def.notes, ...(parsed.notes || {}) },
+          lastPerf: { ...(parsed.lastPerf || {}) },
+          history: Array.isArray(parsed.history) ? parsed.history : []
+        };
+        return merged;
+      } catch (e) {
+        console.error('Erreur chargement localStorage:', e);
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+    const expandedDiagrams = new Set();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Erreur sauvegarde localStorage:', e);
+      }
+    }
+
+    // ==================== 4. TOAST FEEDBACK ====================
+    let toastTimeout = null;
+    function showToast(message, type = 'cyan') {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toastInner');
+      inner.textContent = message;
+      inner.className = 'px-4 py-2.5 rounded-2xl bg-cardElevated text-xs font-bold text-white whitespace-nowrap border ';
+      if (type === 'green') inner.className += 'border-neonGreen/60 shadow-neon-green';
+      else if (type === 'amber') inner.className += 'border-neonAmber/60 shadow-neon-amber';
+      else if (type === 'purple') inner.className += 'border-neonPurple/60 shadow-neon-purple';
+      else inner.className += 'border-neonCyan/60 shadow-neon-cyan';
+
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2200);
+    }
+
+    // ==================== 5. WEB AUDIO API TIMER BEEP ====================
+    let audioCtx = null;
+    function playBeep(isFinish = false) {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = isFinish ? [880, 1108.73, 1318.5] : [660];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.22);
+        });
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    // ==================== 6. ADAPTIVE REST TIMER ====================
+    const timer = {
+      total: 90,
+      remaining: 90,
+      running: false,
+      interval: null
+    };
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timerDisplay');
+      const label = document.getElementById('timerStatusLabel');
+      const toggleBtn = document.getElementById('timerToggleBtn');
+      const fill = document.getElementById('timerProgressFill');
+      const bar = document.getElementById('timerBar');
+      const soundBtn = document.getElementById('timerSoundBtn');
+
+      display.textContent = formatTime(timer.remaining);
+
+      const pct = timer.total > 0 ? ((timer.total - timer.remaining) / timer.total) * 100 : 0;
+      fill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+      if (timer.running) {
+        label.textContent = 'Repos en cours...';
+        label.className = 'text-[10px] font-bold uppercase tracking-wider text-neonAmber mt-0.5';
+        toggleBtn.textContent = 'Pause';
+        toggleBtn.className = 'min-w-[52px] h-11 px-3 rounded-xl bg-slate-800 border border-neonAmber/60 text-neonAmber font-extrabold text-xs active:scale-95 transition flex items-center justify-center';
+        bar.classList.add('timer-active-glow');
+      } else {
+        label.textContent = timer.remaining === 0 ? 'Repos terminé !' : 'Repos prêt';
+        label.className = timer.remaining === 0
+          ? 'text-[10px] font-bold uppercase tracking-wider text-neonGreen mt-0.5'
+          : 'text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-0.5';
+        toggleBtn.textContent = 'Play';
+        toggleBtn.className = 'min-w-[52px] h-11 px-3 rounded-xl bg-neonAmber text-bgDeep font-extrabold text-xs shadow-neon-amber active:scale-95 transition flex items-center justify-center';
+        bar.classList.remove('timer-active-glow');
+      }
+
+      soundBtn.innerHTML = state.soundEnabled
+        ? `<svg class="w-5 h-5 text-neonCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`
+        : `<svg class="w-5 h-5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
+    }
+
+    function startTimer(seconds = null) {
+      if (seconds !== null) {
+        timer.total = seconds;
+        timer.remaining = seconds;
+      }
+      if (timer.remaining <= 0) timer.remaining = timer.total;
+      clearInterval(timer.interval);
+      timer.running = true;
+      updateTimerUI();
+
+      timer.interval = setInterval(() => {
+        timer.remaining -= 1;
+        if (timer.remaining <= 0) {
+          timer.remaining = 0;
+          timer.running = false;
+          clearInterval(timer.interval);
+          playBeep(true);
+          showToast('Repos terminé ! Série suivante', 'green');
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      timer.running = false;
+      clearInterval(timer.interval);
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timer.remaining = timer.total;
+      updateTimerUI();
+    }
+
+    function adjustTimer(delta) {
+      timer.remaining = Math.max(5, timer.remaining + delta);
+      if (timer.remaining > timer.total) timer.total = timer.remaining;
+      updateTimerUI();
+    }
+
+    // ==================== 7. HELPERS FOR BADGES & PRs ====================
+    function getTypeBadge(type) {
+      if (type === 'Force') {
+        return {
+          cls: 'bg-neonCyan/15 text-neonCyan border-neonCyan/40',
+          borderAccent: 'border-neonCyan/25',
+          svgColor: '#00F0FF'
+        };
+      }
+      if (type === 'Volume') {
+        return {
+          cls: 'bg-neonPurple/15 text-neonPurple border-neonPurple/40',
+          borderAccent: 'border-neonPurple/25',
+          svgColor: '#A855F7'
+        };
+      }
+      return {
+        cls: 'bg-neonAmber/15 text-neonAmber border-neonAmber/40',
+        borderAccent: 'border-neonAmber/25',
+        svgColor: '#F59E0B'
+      };
+    }
+
+    function updateProgressHeader() {
+      const wrap = document.getElementById('sessionProgressWrap');
+      const titleMini = document.getElementById('sessionTitleMini');
+      const text = document.getElementById('sessionProgressText');
+      const bar = document.getElementById('sessionProgressBar');
+
+      if (!PROGRAM[state.activeTab]) {
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      const session = PROGRAM[state.activeTab];
+      let done = 0;
+      let total = 0;
+      session.exercises.forEach(ex => {
+        const sets = state.currentSets[ex.id] || [];
+        total += sets.length;
+        done += sets.filter(s => s.done).length;
+      });
+
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      wrap.classList.remove('hidden');
+      titleMini.textContent = `${session.name} — ${session.subtitle}`;
+      text.textContent = `${done} / ${total} séries (${pct}%)`;
+      bar.style.width = `${pct}%`;
+    }
+
+    // ==================== 8. RENDERING VIEWS ====================
+    function renderTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const tab = btn.dataset.tab;
+        const isActive = tab === state.activeTab;
+        if (isActive) {
+          if (tab === 'C') {
+            btn.className = 'tab-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-neonPurple/20 text-neonPurple border border-neonPurple/50 shadow-neon-purple transition-all';
+          } else if (tab === 'suivi') {
+            btn.className = 'tab-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-neonGreen/20 text-neonGreen border border-neonGreen/50 shadow-neon-green transition-all';
+          } else {
+            btn.className = 'tab-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-extrabold bg-neonCyan/20 text-neonCyan border border-neonCyan/50 shadow-neon-cyan transition-all';
+          }
+        } else {
+          btn.className = 'tab-btn min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 transition-all';
+        }
+      });
+    }
+
+    function renderSession(sessionId) {
+      const session = PROGRAM[sessionId];
+      const container = document.getElementById('appContent');
+      let html = '';
+
+      session.exercises.forEach((ex, exIndex) => {
+        const badge = getTypeBadge(ex.type);
+        const sets = state.currentSets[ex.id] || [];
+        const completedCount = sets.filter(s => s.done).length;
+        const allDone = completedCount === sets.length && sets.length > 0;
+        const last = state.lastPerf[ex.id];
+        const isExpanded = expandedDiagrams.has(ex.id);
+        const restFormatted = formatTime(ex.rest);
+
+        html += `
+          <article class="rounded-2xl bg-cardDark border ${allDone ? 'border-neonGreen/60 shadow-neon-green' : badge.borderAccent} overflow-hidden transition-all">
+            <!-- Exercise Header -->
+            <div class="p-4 pb-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider border ${badge.cls}">
+                      ${ex.type}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-slate-300">
+                      ${ex.sets} × ${ex.targetReps}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-800/80 text-neonAmber">
+                      ⏱ ${restFormatted}
+                    </span>
+                  </div>
+                  <h2 class="text-base font-extrabold text-white leading-snug">
+                    ${exIndex + 1}. ${ex.name}
+                  </h2>
+                </div>
+                <div class="text-xs font-extrabold px-2.5 py-1 rounded-xl ${allDone ? 'bg-neonGreen/20 text-neonGreen' : 'bg-slate-800 text-slate-300'} shrink-0">
+                  ${completedCount}/${sets.length}
+                </div>
+              </div>
+
+              <!-- Last Performance Badge -->
+              <div class="mt-2 flex items-center justify-between gap-2 text-[11px]">
+                <div class="text-slate-400">
+                  ${last
+                    ? `<span class="text-slate-500">Dernière perf :</span> <strong class="text-neonCyan">${last.weight} kg × ${last.reps}</strong>`
+                    : `<span class="text-slate-500">Première séance sur cet exercice</span>`
+                  }
+                </div>
+                <button
+                  type="button"
+                  data-toggle-diagram="${ex.id}"
+                  class="text-[11px] font-bold text-slate-300 hover:text-neonCyan flex items-center gap-1 py-1 px-2 rounded-lg bg-slate-800/60 active:scale-95 transition"
+                >
+                  <span>Schéma & Consignes</span>
+                  <svg class="w-3.5 h-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+
+              <!-- Collapsible Diagram & Cues -->
+              <div class="${isExpanded ? 'block' : 'hidden'} mt-3 pt-3 border-t border-slate-800/90 space-y-2.5">
+                ${getExerciseSvg(ex.svgType, badge.svgColor)}
+                <ul class="space-y-1.5 text-xs text-slate-300">
+                  ${ex.cues.map(cue => `
+                    <li class="flex items-start gap-2">
+                      <span class="text-neonCyan font-bold mt-0.5">•</span>
+                      <span>${cue}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Sets Table -->
+            <div class="px-3 pb-3 space-y-2">
+              <div class="grid grid-cols-[28px_1fr_76px_48px] gap-2 px-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <div class="text-center">#</div>
+                <div class="text-center">Charge (kg)</div>
+                <div class="text-center">${ex.type === 'Core' ? 'Sec' : 'Reps'}</div>
+                <div class="text-center">OK</div>
+              </div>
+
+              ${sets.map((s, sIdx) => `
+                <div class="grid grid-cols-[28px_1fr_76px_48px] gap-2 items-center p-1.5 rounded-xl border transition-all ${s.done ? 'bg-neonGreen/10 border-neonGreen/40' : 'bg-bgDeep/70 border-slate-800/80'}">
+                  <!-- Set number -->
+                  <div class="text-center text-xs font-extrabold ${s.done ? 'text-neonGreen' : 'text-slate-400'}">
+                    ${sIdx + 1}
+                  </div>
+
+                  <!-- Weight Control (-2.5 / input / +2.5) -->
+                  <div class="flex items-center gap-1">
+                    <button
+                      type="button"
+                      data-weight-step="-2.5"
+                      data-ex="${ex.id}"
+                      data-set="${sIdx}"
+                      class="w-9 h-11 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-extrabold text-slate-200 active:scale-95 transition shrink-0"
+                    >-2.5</button>
+                    <input
+                      type="number"
+                      step="0.5"
+                      min="0"
+                      inputmode="decimal"
+                      value="${s.weight}"
+                      data-input="weight"
+                      data-ex="${ex.id}"
+                      data-set="${sIdx}"
+                      aria-label="Charge en kg"
+                      class="w-full h-11 rounded-lg bg-cardDark border border-slate-700/80 text-center text-sm font-extrabold text-white focus:outline-none focus:border-neonCyan"
+                    />
+                    <button
+                      type="button"
+                      data-weight-step="2.5"
+                      data-ex="${ex.id}"
+                      data-set="${sIdx}"
+                      class="w-9 h-11 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-extrabold text-neonCyan active:scale-95 transition shrink-0"
+                    >+2.5</button>
+                  </div>
+
+                  <!-- Reps Input -->
+                  <input
+                    type="number"
+                    min="0"
+                    inputmode="numeric"
+                    value="${s.reps}"
+                    data-input="reps"
+                    data-ex="${ex.id}"
+                    data-set="${sIdx}"
+                    aria-label="Répétitions"
+                    class="w-full h-11 rounded-lg bg-cardDark border border-slate-700/80 text-center text-sm font-extrabold text-white focus:outline-none focus:border-neonPurple"
+                  />
+
+                  <!-- Big Neon Checkbox -->
+                  <button
+                    type="button"
+                    data-check-set="${ex.id}"
+                    data-set="${sIdx}"
+                    data-rest="${ex.rest}"
+                    aria-label="Valider la série ${sIdx + 1}"
+                    class="w-12 h-11 rounded-xl flex items-center justify-center transition-all active:scale-90 ${
+                      s.done
+                        ? 'bg-neonGreen text-bgDeep shadow-neon-green'
+                        : 'bg-slate-800 border border-slate-700 text-slate-500 hover:border-neonGreen/50'
+                    }"
+                  >
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              `).join('')}
+
+              <!-- Personal Note Input -->
+              <div class="pt-1">
+                <input
+                  type="text"
+                  value="${escapeHtml(state.notes[ex.id] || '')}"
+                  data-note="${ex.id}"
+                  placeholder="Note perso (ex: hauteur siège, ressenti, grip...)"
+                  class="w-full h-10 px-3 rounded-xl bg-bgDeep/60 border border-slate-800 text-xs text-slate-300 placeholder-slate-500 focus:outline-none focus:border-neonCyan/60"
+                />
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      // Finish Session Button
+      html += `
+        <div class="pt-2 pb-4">
+          <button
+            id="finishSessionBtn"
+            type="button"
+            class="w-full min-h-[54px] rounded-2xl bg-gradient-to-r from-neonCyan via-neonPurple to-neonGreen p-[1.5px] shadow-neon-cyan active:scale-[0.98] transition"
+          >
+            <div class="w-full h-full min-h-[51px] rounded-[14.5px] bg-bgDeep/90 hover:bg-bgDeep/75 flex items-center justify-center gap-2 px-4">
+              <svg class="w-5 h-5 text-neonGreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span class="text-sm font-extrabold text-white">Terminer & Enregistrer la ${session.name}</span>
+            </div>
+          </button>
+        </div>
+      `;
+
+      container.innerHTML = html;
+      updateProgressHeader();
+    }
+
+    function renderSuivi() {
+      const container = document.getElementById('appContent');
+      const totalSessions = state.history.length;
+      const totalTonnage = state.history.reduce((sum, h) => sum + (h.tonnage || 0), 0);
+
+      // Compute PRs on key exercises
+      const keyExercises = [];
+      ['A', 'B', 'C'].forEach(sid => {
+        PROGRAM[sid].exercises.forEach(ex => {
+          if (ex.isKeyPR) keyExercises.push(ex);
+        });
+      });
+
+      const prs = keyExercises.map(ex => {
+        let bestWeight = 0;
+        let bestReps = 0;
+        let bestDate = null;
+
+        state.history.forEach(h => {
+          const detail = (h.details || []).find(d => d.exId === ex.id);
+          if (detail) {
+            if (detail.maxWeight > bestWeight || (detail.maxWeight === bestWeight && detail.bestReps > bestReps)) {
+              bestWeight = detail.maxWeight;
+              bestReps = detail.bestReps;
+              bestDate = h.date;
+            }
+          }
+        });
+
+        return { name: ex.name, bestWeight, bestReps, bestDate };
+      });
+
+      container.innerHTML = `
+        <!-- KPI Cards -->
+        <section class="grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-cardDark border border-neonCyan/30 shadow-neon-cyan">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Séances validées</div>
+            <div class="text-3xl font-black text-neonCyan mt-1">${totalSessions}</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-cardDark border border-neonPurple/30 shadow-neon-purple">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tonnage cumulé</div>
+            <div class="text-2xl sm:text-3xl font-black text-neonPurple mt-1">${totalTonnage.toLocaleString('fr-FR')} <span class="text-xs font-bold text-slate-400">kg</span></div>
+          </div>
+        </section>
+
+        <!-- Personal Records -->
+        <section class="rounded-2xl bg-cardDark border border-slate-800 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-neonAmber shadow-neon-amber"></span>
+              Records Personnels (PR)
+            </h2>
+            <span class="text-[10px] font-bold uppercase text-slate-500">Exercices clés</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${prs.map(pr => `
+              <div class="p-3 rounded-xl bg-bgDeep/80 border border-slate-800/90 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-200 truncate">${pr.name}</div>
+                  <div class="text-[10px] text-slate-500">${pr.bestDate ? formatDateFr(pr.bestDate) : 'Aucun record encore'}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  ${pr.bestDate
+                    ? `<div class="text-sm font-black text-neonGreen">${pr.bestWeight} kg</div><div class="text-[10px] font-bold text-slate-400">× ${pr.bestReps} reps</div>`
+                    : `<div class="text-xs font-bold text-slate-600">—</div>`
+                  }
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- History -->
+        <section class="rounded-2xl bg-cardDark border border-slate-800 p-4 space-y-3">
+          <h2 class="text-sm font-extrabold text-white">Historique des séances</h2>
+          ${state.history.length === 0
+            ? `<div class="p-6 text-center rounded-xl bg-bgDeep/60 border border-dashed border-slate-800 text-xs text-slate-400">
+                 Aucune séance enregistrée pour le moment.<br/>Termine ta première séance pour voir ta progression ici !
+               </div>`
+            : `<div class="space-y-2.5">
+                ${state.history.map(item => `
+                  <div class="p-3.5 rounded-xl bg-bgDeep/80 border border-slate-800/90 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <span class="text-xs font-extrabold text-neonCyan">${item.sessionName}</span>
+                        <span class="text-[11px] text-slate-400 ml-2">${formatDateFr(item.date)}</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-neonPurple/15 text-neonPurple text-[11px] font-extrabold">${item.tonnage.toLocaleString('fr-FR')} kg</span>
+                        <button data-delete-history="${item.id}" type="button" aria-label="Supprimer" class="w-8 h-8 rounded-lg bg-slate-800/80 text-slate-400 hover:text-rose-400 flex items-center justify-center active:scale-95">
+                          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="text-[11px] text-slate-400">
+                      ${item.completedSets}/${item.totalSets} séries validées
+                    </div>
+                  </div>
+                `).join('')}
+              </div>`
+          }
+        </section>
+      `;
+
+      updateProgressHeader();
+    }
+
+    function render() {
+      renderTabs();
+      if (state.activeTab === 'suivi') {
+        renderSuivi();
+      } else {
+        renderSession(state.activeTab);
+      }
+      updateTimerUI();
+    }
+
+    // ==================== 9. ACTIONS & SESSION COMPLETION ====================
+    function finishCurrentSession() {
+      const session = PROGRAM[state.activeTab];
+      if (!session) return;
+
+      let tonnage = 0;
+      let completedSets = 0;
+      let totalSets = 0;
+      const details = [];
+
+      session.exercises.forEach(ex => {
+        const sets = state.currentSets[ex.id] || [];
+        totalSets += sets.length;
+
+        let maxWeight = -1;
+        let bestReps = 0;
+
+        sets.forEach(s => {
+          if (s.done) {
+            completedSets++;
+            const w = parseFloat(s.weight) || 0;
+            const r = parseInt(s.reps, 10) || 0;
+            tonnage += w * r;
+
+            if (w > maxWeight || (w === maxWeight && r > bestReps)) {
+              maxWeight = w;
+              bestReps = r;
+            }
+          }
+        });
+
+        if (maxWeight >= 0) {
+          state.lastPerf[ex.id] = {
+            weight: maxWeight,
+            reps: bestReps,
+            date: new Date().toISOString()
+          };
+          details.push({
+            exId: ex.id,
+            name: ex.name,
+            maxWeight,
+            bestReps
+          });
+        }
+
+        // Uncheck sets for next time, keeping weights & reps pre-filled
+        state.currentSets[ex.id] = sets.map(s => ({ ...s, done: false }));
+      });
+
+      if (completedSets === 0) {
+        showToast('Coche au moins une série avant d\'enregistrer', 'amber');
+        return;
+      }
+
+      const entry = {
+        id: Date.now().toString(),
+        sessionId: session.id,
+        sessionName: `${session.name} — ${session.subtitle}`,
+        date: new Date().toISOString(),
+        tonnage: Math.round(tonnage),
+        completedSets,
+        totalSets,
+        details
+      };
+
+      state.history.unshift(entry);
+      saveState();
+      pauseTimer();
+      showToast(`Séance enregistrée ! ${entry.tonnage.toLocaleString('fr-FR')} kg soulevés`, 'green');
+      state.activeTab = 'suivi';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 10. UTILITIES ====================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDateFr(iso) {
+      try {
+        return new Date(iso).toLocaleDateString('fr-FR', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch {
+        return iso;
+      }
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return true;
+      } catch {
+        document.body.removeChild(ta);
+        return false;
+      }
+    }
+
+    // ==================== 11. EVENT LISTENERS ====================
+    // Tab navigation
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Main content delegated events
+    const appContent = document.getElementById('appContent');
+
+    appContent.addEventListener('click', (e) => {
+      // Toggle diagram
+      const diagBtn = e.target.closest('[data-toggle-diagram]');
+      if (diagBtn) {
+        const id = diagBtn.dataset.toggleDiagram;
+        if (expandedDiagrams.has(id)) expandedDiagrams.delete(id);
+        else expandedDiagrams.add(id);
+        renderSession(state.activeTab);
+        return;
+      }
+
+      // Weight -2.5 / +2.5
+      const stepBtn = e.target.closest('[data-weight-step]');
+      if (stepBtn) {
+        const exId = stepBtn.dataset.ex;
+        const setIdx = parseInt(stepBtn.dataset.set, 10);
+        const step = parseFloat(stepBtn.dataset.weightStep);
+        const current = parseFloat(state.currentSets[exId][setIdx].weight) || 0;
+        const next = Math.max(0, Math.round((current + step) * 10) / 10);
+        state.currentSets[exId][setIdx].weight = next;
+        saveState();
+        renderSession(state.activeTab);
+        return;
+      }
+
+      // Check / Uncheck set
+      const checkBtn = e.target.closest('[data-check-set]');
+      if (checkBtn) {
+        const exId = checkBtn.dataset.checkSet;
+        const setIdx = parseInt(checkBtn.dataset.set, 10);
+        const rest = parseInt(checkBtn.dataset.rest, 10) || 90;
+        const wasDone = state.currentSets[exId][setIdx].done;
+        state.currentSets[exId][setIdx].done = !wasDone;
+        saveState();
+        renderSession(state.activeTab);
+
+        if (!wasDone) {
+          playBeep(false);
+          startTimer(rest);
+        }
+        return;
+      }
+
+      // Finish session
+      if (e.target.closest('#finishSessionBtn')) {
+        finishCurrentSession();
+        return;
+      }
+
+      // Delete history item
+      const delBtn = e.target.closest('[data-delete-history]');
+      if (delBtn) {
+        const id = delBtn.dataset.deleteHistory;
+        state.history = state.history.filter(h => h.id !== id);
+        saveState();
+        renderSuivi();
+        showToast('Séance supprimée de l\'historique', 'amber');
+      }
+    });
+
+    appContent.addEventListener('input', (e) => {
+      // Weight or Reps direct input
+      const inp = e.target.closest('[data-input]');
+      if (inp) {
+        const exId = inp.dataset.ex;
+        const setIdx = parseInt(inp.dataset.set, 10);
+        const field = inp.dataset.input;
+        state.currentSets[exId][setIdx][field] = inp.value === '' ? '' : parseFloat(inp.value);
+        saveState();
+        return;
+      }
+
+      // Personal note
+      const noteInp = e.target.closest('[data-note]');
+      if (noteInp) {
+        const exId = noteInp.dataset.note;
+        state.notes[exId] = noteInp.value;
+        saveState();
+      }
+    });
+
+    // Timer controls
+    document.getElementById('timerToggleBtn').addEventListener('click', () => {
+      if (timer.running) pauseTimer();
+      else startTimer();
+    });
+    document.getElementById('timerMinus15').addEventListener('click', () => adjustTimer(-15));
+    document.getElementById('timerPlus15').addEventListener('click', () => adjustTimer(15));
+    document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
+    document.getElementById('timerSoundBtn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateTimerUI();
+      showToast(state.soundEnabled ? 'Son activé' : 'Son coupé', 'cyan');
+    });
+    document.querySelectorAll('.timer-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sec = parseInt(btn.dataset.preset, 10);
+        startTimer(sec);
+      });
+    });
+
+    // Settings Modal
+    const settingsModal = document.getElementById('settingsModal');
+    const modalTabBackup = document.getElementById('modalTabBackup');
+    const modalTabPwa = document.getElementById('modalTabPwa');
+    const panelBackup = document.getElementById('panelBackup');
+    const panelPwa = document.getElementById('panelPwa');
+
+    function setModalTab(tab) {
+      if (tab === 'backup') {
+        panelBackup.classList.remove('hidden');
+        panelPwa.classList.add('hidden');
+        modalTabBackup.className = 'min-h-[42px] rounded-xl text-xs font-extrabold bg-neonCyan/20 text-neonCyan border border-neonCyan/40';
+        modalTabPwa.className = 'min-h-[42px] rounded-xl text-xs font-bold text-slate-400';
+      } else {
+        panelBackup.classList.add('hidden');
+        panelPwa.classList.remove('hidden');
+        modalTabPwa.className = 'min-h-[42px] rounded-xl text-xs font-extrabold bg-neonPurple/20 text-neonPurple border border-neonPurple/40';
+        modalTabBackup.className = 'min-h-[42px] rounded-xl text-xs font-bold text-slate-400';
+      }
+    }
+
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      setModalTab('backup');
+      document.getElementById('resetConfirmBox').classList.add('hidden');
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    });
+
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    });
+
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+      }
+    });
+
+    modalTabBackup.addEventListener('click', () => setModalTab('backup'));
+    modalTabPwa.addEventListener('click', () => setModalTab('pwa'));
+
+    // Base64 Export / Import
+    document.getElementById('generateBackupBtn').addEventListener('click', () => {
+      try {
+        const json = JSON.stringify(state);
+        const encoded = btoa(unescape(encodeURIComponent(json)));
+        const area = document.getElementById('backupCodeArea');
+        area.value = encoded;
+        copyTextFallback(encoded);
+        showToast('Code de sauvegarde copié !', 'green');
+      } catch (e) {
+        showToast('Erreur lors de la génération', 'amber');
+      }
+    });
+
+    document.getElementById('restoreBackupBtn').addEventListener('click', () => {
+      const code = document.getElementById('backupCodeArea').value.trim();
+      if (!code) {
+        showToast('Colle un code de sauvegarde d\'abord', 'amber');
+        return;
+      }
+      try {
+        const decoded = decodeURIComponent(escape(atob(code)));
+        const parsed = JSON.parse(decoded);
+        if (!parsed || typeof parsed !== 'object' || !parsed.currentSets) {
+          throw new Error('Format invalide');
+        }
+        state = { ...createDefaultState(), ...parsed };
+        saveState();
+        render();
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+        showToast('Données restaurées avec succès !', 'green');
+      } catch (e) {
+        showToast('Code de sauvegarde invalide', 'amber');
+      }
+    });
+
+    // Reset all data with inline confirmation
+    document.getElementById('resetAllDataBtn').addEventListener('click', () => {
+      document.getElementById('resetConfirmBox').classList.remove('hidden');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      document.getElementById('resetConfirmBox').classList.add('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state = createDefaultState();
+      saveState();
+      render();
+      document.getElementById('resetConfirmBox').classList.add('hidden');
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+      showToast('Toutes les données ont été réinitialisées', 'amber');
+    });
+
+    // ==================== 12. INIT ====================
+    render();
+  </script>
+</body>
+</html>
